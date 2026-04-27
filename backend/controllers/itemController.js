@@ -3,7 +3,10 @@ import Item from "../models/Item.js";
 //normalize expiryDate
 const normalizeExpiryDate = (date) => {
   if (!date) return null;
-  return new Date(date);
+  const d = new Date(date);
+  // Set to end of day to avoid timezone/time-of-day validation issues
+  d.setHours(23, 59, 59, 999);
+  return d;
 };
 
 export const getItems = async (req, res) => {

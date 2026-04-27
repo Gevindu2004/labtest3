@@ -34,9 +34,12 @@ const itemSchema = new mongoose.Schema(
       required: [true, "Expiry date is required"],
       validate: {
         validator: function (value) {
-          return value > new Date();
+          // Allow today by comparing with the start of the current day
+          const today = new Date();
+          today.setHours(0, 0, 0, 0);
+          return value >= today;
         },
-        message: "Expiry date must be in the future",
+        message: "Expiry date must be today or in the future",
       },
     },
   },
